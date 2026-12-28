@@ -14,5 +14,7 @@
 			]
 		}
 	},
-	"postCreateCommand": "npm install -g @devcontainers/cli"
+	// npm in typescript-node used version 11.2.0
+	// this updates npm, but pins to specific version
+	"postCreateCommand": "npm install -g npm@12.2.3 && npm install -g @devcontainers/cli"
 }
