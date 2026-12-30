@@ -5,7 +5,9 @@
   "name": "pnpm",
   // Recommended: pin to a digest (e.g. "ghcr.io/bare-devcontainer/pnpm:12-trixie@sha256:<digest>").
   // See https://github.com/bare-devcontainer/templates#pinning-images-to-a-digest
-  "image": "ghcr.io/bare-devcontainer/pnpm:${templateOption:imageVariant}",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "remoteUser": "dev",
   "runArgs": ["--cap-drop=ALL"],
   // Remove "no-new-privileges" if users need to gain elevated privileges inside the container (e.g., su, sudo).
@@ -42,26 +44,26 @@
   "customizations": {
     "vscode": {
       "settings": {
-		"editor.defaultFormatter": "oxc.oxc-vscode",
-		"editor.formatOnSave": true,
-		"editor.formatOnSaveMode": "file",
-		"editor.codeActionsOnSave": {
-			"source.fixAll.eslint": "explicit"
-		},
-		// Using oxfmt + eslint, not oslint
-		"oxc.enable.oxlint": false,
+		    "editor.defaultFormatter": "oxc.oxc-vscode",
+		    "editor.formatOnSave": true,
+		    "editor.formatOnSaveMode": "file",
+		    "editor.codeActionsOnSave": {
+		    	"source.fixAll.eslint": "explicit"
+		    },
+		    // Using oxfmt + eslint, not oslint
+		    "oxc.enable.oxlint": false,
         // Run package.json scripts and dependency installs with pnpm rather than letting
         // VS Code guess a package manager from the lockfiles present.
         "npm.packageManager": "pnpm"
       },
-	  "extensions": [
-		"aaron-bond.better-comments",
-		"dbaeumer.vscode-eslint",
-		"mattpocock.ts-error-translator",
-		"oxc.oxc-vscode",
-		"usernamehw.errorlens",
-		"yoavbls.pretty-ts-errors"
-	  ]
+	    "extensions": [
+		  "aaron-bond.better-comments",
+		  "dbaeumer.vscode-eslint",
+		  "mattpocock.ts-error-translator",
+		  "oxc.oxc-vscode",
+		  "usernamehw.errorlens",
+		  "yoavbls.pretty-ts-errors"
+	    ]
     }
   }
 }
