@@ -4,5 +4,3 @@ FROM ghcr.io/bare-devcontainer/pnpm:12-trixie@sha256:a9228f748b9742e35b692a5b57e
 
 ENV PNPM_HOME="/home/dev/.local/share/pnpm"
 ENV PATH="${PNPM_HOME}/bin:${PATH}"
-
-RUN pnpm runtime set node lts -g && node --version

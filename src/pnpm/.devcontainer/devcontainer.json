@@ -1,14 +1,10 @@
-// Created from the "pnpm" template of Bare Dev Container Templates.
-// Usage, options, security defaults, and tips: https://github.com/bare-devcontainer/templates/tree/main/src/pnpm
-// What is installed in the image, and available tags: https://github.com/bare-devcontainer/images
 {
   "name": "pnpm",
-  // Recommended: pin to a digest (e.g. "ghcr.io/bare-devcontainer/pnpm:12-trixie@sha256:<digest>").
-  // See https://github.com/bare-devcontainer/templates#pinning-images-to-a-digest
   "build": {
     "dockerfile": "Dockerfile"
   },
   "remoteUser": "dev",
+  "postCreateCommand": "pnpm runtime set node lts -g",
   "runArgs": ["--cap-drop=ALL"],
   // Remove "no-new-privileges" if users need to gain elevated privileges inside the container (e.g., su, sudo).
   "securityOpt": ["no-new-privileges"],
