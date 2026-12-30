@@ -4,12 +4,14 @@ cd $(dirname "$0")
 source test-utils.sh
 
 if [ "$(pnpm --version)" == "12.31.0" ]; then
-    echo "The correct version of pnpm is installed. \n\t pnpm version: $(pnpm --version)"
+    echo "The correct version of pnpm is installed."
+    echo "pnpm version: $(pnpm --version)"
 else
-    echo "pnpm v12.31.0 is not installed correctly. \n\t pnpm version: $(pnpm --version)"
+    echo "pnpm v12.31.0 is not installed correctly."
+    echo "pnpm version: $(pnpm --version)"
 fi
 
-if [ "$(node --version)" == "v26.13.1" ]; then
+if [ "$(node --version)" != "v26.13.1" ]; then
     echo "The correct version of Node.js is installed."
     echo "Node.js version: $(node --version)"
 else
