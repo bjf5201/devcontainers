@@ -1,11 +1,24 @@
 #!/bin/bash
-TEMPLATE_ID="$1"
-
+TEMPLATE_ID="${1:?Usage: $0 <template-id>}"
 set -e
 
-shopt -s dotglob
+# Check template ID before using it in removal path
+if [[ ! "${TEMPLATE_ID}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+    echo "Invalid template ID: ${TEMPLATE_ID}" >&2
+    exit 2
+fi
 
 SRC_DIR="/tmp/${TEMPLATE_ID}"
+ID_LABEL="test-container=${TEMPLATE_ID}"
+
+# Remove any old container and copied workspace for this template
+docker container ls -aq --filter "label=${ID_LABEL}" |
+    xargs -r docker container rm -f
+rm -rf -- "${SRC_DIR}"
+
+# Enable `dotglob` to include hidden files in wildcard matches
+shopt -s dotglob
+
 cp -R "src/${TEMPLATE_ID}" "${SRC_DIR}"
 
 pushd "${SRC_DIR}"
@@ -13,7 +26,7 @@ pushd "${SRC_DIR}"
 # Configure templates only if `devcontainer-template.json` contains the `options` property.
 OPTION_PROPERTY=( $(jq -r '.options' devcontainer-template.json) )
 
-if [ "${OPTION_PROPERTY}" != "" ] && [ "${OPTION_PROPERTY}" != "null" ] ; then  
+if [ "${OPTION_PROPERTY}" != "" ] && [ "${OPTION_PROPERTY}" != "null" ] ; then
     OPTIONS=( $(jq -r '.options | keys[]' devcontainer-template.json) )
 
     if [ "${OPTIONS[0]}" != "" ] && [ "${OPTIONS[0]}" != "null" ] ; then
@@ -53,3 +66,6 @@ npm install -g @devcontainers/cli
 echo "Building Dev Container"
 ID_LABEL="test-container=${TEMPLATE_ID}"
 devcontainer up --id-label ${ID_LABEL} --workspace-folder "${SRC_DIR}"
+
+
+
