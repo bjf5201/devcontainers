@@ -1,7 +1,10 @@
 {
   "name": "pnpm",
   "build": {
-    "dockerfile": "Dockerfile"
+    "dockerfile": "Dockerfile",
+    "args": {
+      "IMAGE_VARIANT": "${templateOption:imageVariant}"
+    }
   },
   "remoteUser": "dev",
   "postCreateCommand": "pnpm runtime set node lts -g",

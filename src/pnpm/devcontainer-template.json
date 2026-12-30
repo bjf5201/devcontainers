@@ -11,10 +11,10 @@
       "type": "string",
       "description": "pnpm and Debian version (trixie = Debian 13, bookworm = Debian 12). Other published tags can be entered.",
       "proposals": [
-        "12-trixie",
-        "12-bookworm"
+        "12-trixie@sha256:a9228f748b9742e35b692a5b57e62c69d38fb9c27c8b2b84565ce1a4f51df6e1",
+        "12-bookworm@sha256:a9228f748b9742e35b692a5b57e62c69d38fb9c27c8b2b84565ce1a4f51df6e1"
       ],
-      "default": "12-trixie"
+      "default": "12-trixie@sha256:a9228f748b9742e35b692a5b57e62c69d38fb9c27c8b2b84565ce1a4f51df6e1"
     }
   },
   "platforms": [
